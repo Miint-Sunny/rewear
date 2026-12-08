@@ -218,10 +218,16 @@
           '<ol class="timeline" id="timeline" aria-label="The story of this piece, from first purchase to the rail">' + steps + "</ol></section>";
       },
 
-      /* Only photographs that exist: the styling photos this piece has, and its own detail shots.
-         With none, the block is left out altogether, heading included. */
+      /* Only photographs that exist: this piece's own detail shots, then the styling photos it has.
+         The detail shots lead because the detail starts from the condition, so the close-up of the
+         condition belongs at the top of the block. With none, the block is left out altogether,
+         heading included. */
       photos: function () {
         var shots = [];
+        (item.gallery || []).forEach(function (photo) {
+          if (!photo || !photo.src) return;
+          shots.push({ src: photo.src, alt: photo.alt || "", caption: photo.caption || "" });
+        });
         (item.ways || []).forEach(function (way) {
           if (!way.image) return;
           shots.push({
@@ -229,10 +235,6 @@
             alt: item.name + ", styled for " + way.label.toLowerCase() + ": " + way.title.toLowerCase(),
             caption: way.label + ": " + way.title
           });
-        });
-        (item.gallery || []).forEach(function (photo) {
-          if (!photo || !photo.src) return;
-          shots.push({ src: photo.src, alt: photo.alt || "", caption: photo.caption || "" });
         });
         photoCount = shots.length;
         if (!shots.length) return "";

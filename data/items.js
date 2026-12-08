@@ -5,15 +5,12 @@
  * listing, a real customer or a verified store practice. Replace all of it with real, authorised
  * content before the site is used outside the classroom.
  *
- * Photographs are AI-generated stand-ins for the group's own shoot, not real listings. The shoot
- * list for the group's own photographs is in ASSETS.md.
- * Each piece has one photograph, so "wear it three ways" is written as styling notes with
- * companion pieces from the same rail.
+ * Photographs are AI-generated stand-ins for the group's own shoot, not real listings. Each piece has a main photograph, three styling photographs (one for each way of wearing it) and two detail photographs (a condition close-up and the size label). The user approved the stand-ins on 2026-12-09, and each one was generated from the piece's own main photograph so that the garment stays the same. The group's own photographs replace them file for file, under the same names; the shoot list is in ASSETS.md.
  */
 /* Optional styling photographs.
  *
  * Each way may carry `image`, a path to a photograph of that way of wearing the piece. Reveal shows it
- * beside the styling notes; when `image` is empty the notes stand on their own, as they do now.
+ * beside the styling notes; when `image` is empty the notes stand on their own.
  * File names follow `assets/img/item-<item id>-<work|weekend|everyday>.jpg` (for example item-blazer-work.jpg),
  * the same rule as ASSETS.md and README.md; the shoot list is in ASSETS.md.
  *
@@ -22,9 +19,7 @@
  * Each piece has `gallery`, a list of close-up photographs of the piece itself, each one written as
  *   { src: "assets/img/item-blazer-detail-1.jpg", alt: "Close-up of the left cuff.", caption: "The left cuff." }
  * `src` is the file, `alt` describes what the photograph shows, `caption` is the line printed under it.
- * Only add photographs the group has actually shot (the shoot list is in ASSETS.md). Never fill it with the
- * piece's own main photograph or another piece's picture: the detail shows "More photos" only when there is
- * something real to show, and no block at all is better than a wrong one. */
+ * Every photograph here must show this piece: the group's own shot or, until then, an AI stand-in generated from this piece's main photograph. Never fill it with the piece's own main photograph or another piece's picture. With nothing to show, the detail leaves out "More photos" altogether. */
 (function () {
   "use strict";
 
@@ -47,13 +42,16 @@
       ],
       condition: "Very good",
       conditionNote: "Soft creasing at the elbows and a faint mark on the left cuff.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-blazer-detail-1.jpg", alt: "Close-up of the left cuff of the oat linen blazer, with a faint pale mark on the linen.", caption: "The faint mark on the left cuff." },
+        { src: "assets/img/item-blazer-detail-2.jpg", alt: "The size label inside the back neck of the blazer, reading UK 10.", caption: "The size label: UK 10." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Over a white tee, with tailored trousers",
-          image: "",
+          image: "assets/img/item-blazer-work.jpg",
           note: "Linen reads relaxed, so keep everything else sharp: a tucked tee, pressed trousers, leather loafers.",
           pair: ["wide-trousers"]
         },
@@ -61,7 +59,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a pleated skirt and flat sandals",
-          image: "",
+          image: "assets/img/item-blazer-weekend.jpg",
           note: "Push the sleeves up and wear it like a cardigan. The contrast with a soft skirt is the whole point.",
           pair: ["pleated-skirt"]
         },
@@ -69,7 +67,7 @@
           key: "everyday",
           label: "Everyday",
           title: "Buttoned up, as a top",
-          image: "",
+          image: "assets/img/item-blazer-everyday.jpg",
           note: "Belt it over wide-leg trousers and skip the layer underneath. It works as a shirt on days when the air-conditioning is on full.",
           pair: ["wide-trousers", "cardigan"]
         }
@@ -108,13 +106,16 @@
       ],
       condition: "Excellent",
       conditionNote: "The bias has kept its shape. A few fine pulls near the hem.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-slip-dress-detail-1.jpg", alt: "Close-up of the hem of the forest-green silk slip dress, with a few fine pulls in the silk.", caption: "Fine pulls near the hem." },
+        { src: "assets/img/item-slip-dress-detail-2.jpg", alt: "The size label inside the back of the slip dress, reading UK 8.", caption: "The size label: UK 8." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Under a blazer, with loafers",
-          image: "",
+          image: "assets/img/item-slip-dress-work.jpg",
           note: "A blazer turns a slip dress into office wear. Keep the hem below the knee and the neckline where the lapels sit.",
           pair: ["blazer"]
         },
@@ -122,7 +123,7 @@
           key: "weekend",
           label: "Weekend",
           title: "Cardigan over the shoulders",
-          image: "",
+          image: "assets/img/item-slip-dress-weekend.jpg",
           note: "For dinner outdoors, drape the cardigan rather than wear it. It keeps the silk moving and covers your shoulders when the breeze picks up.",
           pair: ["cardigan"]
         },
@@ -130,7 +131,7 @@
           key: "everyday",
           label: "Everyday",
           title: "Over a white tee, with flat sandals",
-          image: "",
+          image: "assets/img/item-slip-dress-everyday.jpg",
           note: "A t-shirt underneath is the easiest way to wear silk on a Tuesday. Add a denim jacket if the afternoon turns windy.",
           pair: ["denim-jacket"]
         }
@@ -168,13 +169,16 @@
       ],
       condition: "Very good",
       conditionNote: "The pleats are crisp. There is a little wear at the waistband.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-pleated-skirt-detail-1.jpg", alt: "Close-up of the waistband of the clay pleated skirt, with light wear along its edge and the pleats below.", caption: "A little wear at the waistband." },
+        { src: "assets/img/item-pleated-skirt-detail-2.jpg", alt: "The size label inside the waistband of the pleated skirt, reading UK 12.", caption: "The size label: UK 12." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "With a silk blouse and low heels",
-          image: "",
+          image: "assets/img/item-pleated-skirt-work.jpg",
           note: "The blouse tucks in cleanly, so the waistband does the work. Keep the shoes low and the bag structured.",
           pair: ["silk-blouse"]
         },
@@ -182,7 +186,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a cardigan and sneakers",
-          image: "",
+          image: "assets/img/item-pleated-skirt-weekend.jpg",
           note: "A soft knit over the waistband makes the skirt feel like weekend wear without losing the pleats.",
           pair: ["cardigan"]
         },
@@ -190,7 +194,7 @@
           key: "everyday",
           label: "Everyday",
           title: "With a denim jacket and a tee",
-          image: "",
+          image: "assets/img/item-pleated-skirt-everyday.jpg",
           note: "For the school run or the market, throw the jacket on and let the skirt move. Crepe doesn't mind a fold.",
           pair: ["denim-jacket"]
         }
@@ -228,13 +232,16 @@
       ],
       condition: "Good",
       conditionNote: "Light pilling at the cuffs. One replacement button sits a shade darker.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-cardigan-detail-1.jpg", alt: "Close-up of the cardigan's button band, where one replacement button is a shade darker than the others.", caption: "The replacement button, a shade darker." },
+        { src: "assets/img/item-cardigan-detail-2.jpg", alt: "The size label inside the back neck of the cardigan, reading UK 10.", caption: "The size label: UK 10." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Over a dress, at your desk",
-          image: "",
+          image: "assets/img/item-cardigan-work.jpg",
           note: "Air-conditioning is the reason this exists. Keep it on the chair back and put it on when the meeting starts.",
           pair: ["slip-dress"]
         },
@@ -242,7 +249,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a pleated skirt",
-          image: "",
+          image: "assets/img/item-cardigan-weekend.jpg",
           note: "Leave it half-buttoned so the knit sits high on the waist. It reads like a set, even when the two pieces met on the rail.",
           pair: ["pleated-skirt"]
         },
@@ -250,7 +257,7 @@
           key: "everyday",
           label: "Everyday",
           title: "With jeans and a tank",
-          image: "",
+          image: "assets/img/item-cardigan-everyday.jpg",
           note: "The simplest version. Roll the cuffs once and let the cream do the work against blue denim.",
           pair: ["denim-jacket"]
         }
@@ -288,13 +295,16 @@
       ],
       condition: "Good",
       conditionNote: "Fading at the seams and a softened collar. All the buttons are there.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-denim-jacket-detail-1.jpg", alt: "Close-up of the denim jacket's collar and shoulder seam, faded to a paler blue.", caption: "Faded seams and a softened collar." },
+        { src: "assets/img/item-denim-jacket-detail-2.jpg", alt: "The size label inside the back neck of the denim jacket, reading UK 12.", caption: "The size label: UK 12." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Over a white tee, with wide-leg trousers",
-          image: "",
+          image: "assets/img/item-denim-jacket-work.jpg",
           note: "For the days with no dress code. The trousers keep it tailored; the jacket keeps it from looking like a uniform.",
           pair: ["wide-trousers"]
         },
@@ -302,7 +312,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a midi skirt and sandals",
-          image: "",
+          image: "assets/img/item-denim-jacket-weekend.jpg",
           note: "Denim and a soft skirt is a pairing that never dates. Push the sleeves up to show the fade at the cuffs.",
           pair: ["pleated-skirt"]
         },
@@ -310,7 +320,7 @@
           key: "everyday",
           label: "Everyday",
           title: "Over a slip dress",
-          image: "",
+          image: "assets/img/item-denim-jacket-everyday.jpg",
           note: "The boxy cut sits away from the body, so it works over something fluid. Add sandals and a tote.",
           pair: ["slip-dress"]
         }
@@ -349,13 +359,16 @@
       ],
       condition: "Excellent",
       conditionNote: "The crease is clean and the hem is intact.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-wide-trousers-detail-1.jpg", alt: "Close-up of the lower leg of the ivory trousers, with a pressed crease and a clean hem.", caption: "The pressed crease and the hem." },
+        { src: "assets/img/item-wide-trousers-detail-2.jpg", alt: "The size label inside the waistband of the ivory trousers, reading UK 10.", caption: "The size label: UK 10." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "With a black knit and a belt",
-          image: "",
+          image: "assets/img/item-wide-trousers-work.jpg",
           note: "The full leg does the talking, so keep the top close-fitting and the belt thin. Ivory is fine in an office when the rest is dark.",
           pair: ["blazer"]
         },
@@ -363,7 +376,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a silk blouse, sleeves rolled",
-          image: "",
+          image: "assets/img/item-wide-trousers-weekend.jpg",
           note: "Tuck the blouse in loosely and roll the sleeves. The drape of both pieces is what makes it feel like a weekend.",
           pair: ["silk-blouse"]
         },
@@ -371,7 +384,7 @@
           key: "everyday",
           label: "Everyday",
           title: "With a cardigan and sneakers",
-          image: "",
+          image: "assets/img/item-wide-trousers-everyday.jpg",
           note: "A cardigan and white sneakers make the trousers casual without making them sloppy. Add a tote.",
           pair: ["cardigan"]
         }
@@ -410,13 +423,16 @@
       ],
       condition: "Very good",
       conditionNote: "Light wear at the collar and cuffs. The belt is present; the buckle is slightly tarnished.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-trench-detail-1.jpg", alt: "Close-up of the trench coat's belt and its slightly tarnished metal buckle, with the cuff beside it.", caption: "The buckle, slightly tarnished." },
+        { src: "assets/img/item-trench-detail-2.jpg", alt: "The size label inside the back neck of the trench coat, reading UK 12.", caption: "The size label: UK 12." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Over a turtleneck and trousers",
-          image: "",
+          image: "assets/img/item-trench-work.jpg",
           note: "Belted, with the collar turned up. It is the coat that makes a plain outfit look considered.",
           pair: ["wide-trousers"]
         },
@@ -424,7 +440,7 @@
           key: "weekend",
           label: "Weekend",
           title: "Open, over a denim jacket",
-          image: "",
+          image: "assets/img/item-trench-weekend.jpg",
           note: "Wear it open with a jacket underneath and the trench becomes a shell rather than a coat. Good for rain that stops and starts.",
           pair: ["denim-jacket"]
         },
@@ -432,7 +448,7 @@
           key: "everyday",
           label: "Everyday",
           title: "Over a pleated skirt",
-          image: "",
+          image: "assets/img/item-trench-everyday.jpg",
           note: "Unbelted, so the coat falls straight over the pleats. Flat shoes keep the length from overwhelming you.",
           pair: ["pleated-skirt"]
         }
@@ -470,13 +486,16 @@
       ],
       condition: "Very good",
       conditionNote: "One small pull near the collar. The buttons are original.",
-      gallery: [],
+      gallery: [
+        { src: "assets/img/item-silk-blouse-detail-1.jpg", alt: "Close-up of the collar of the dusty-rose silk blouse, with one small pull in the silk.", caption: "The small pull near the collar." },
+        { src: "assets/img/item-silk-blouse-detail-2.jpg", alt: "The size label inside the back neck of the silk blouse, reading UK 8.", caption: "The size label: UK 8." }
+      ],
       ways: [
         {
           key: "work",
           label: "Work",
           title: "Tucked into wide-leg trousers",
-          image: "",
+          image: "assets/img/item-silk-blouse-work.jpg",
           note: "The wrap front gives a clean line at the waist, which is what keeps silk looking deliberate rather than soft.",
           pair: ["wide-trousers"]
         },
@@ -484,7 +503,7 @@
           key: "weekend",
           label: "Weekend",
           title: "With a pleated skirt",
-          image: "",
+          image: "assets/img/item-silk-blouse-weekend.jpg",
           note: "Two fluid pieces together. Keep the colours close and let the texture do the work.",
           pair: ["pleated-skirt"]
         },
@@ -492,7 +511,7 @@
           key: "everyday",
           label: "Everyday",
           title: "Under a blazer, with jeans",
-          image: "",
+          image: "assets/img/item-silk-blouse-everyday.jpg",
           note: "A blazer takes the sheen down a notch, so the blouse works for a weekday lunch without looking dressed up.",
           pair: ["blazer"]
         }

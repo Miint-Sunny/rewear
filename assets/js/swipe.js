@@ -141,17 +141,30 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
 
-  /* Counted once per piece, the first time 40% of its detail is on screen. */
+  /* Counted once per piece, the first time the detail has been seen.
+   *
+   * "Seen" means the part of #detail that is on screen reaches 40% of the screen height; when the
+   * detail is shorter than the screen, it means 40% of the detail's own height. The reason is that
+   * intersectionRatio divides by the detail's own height: with the More photos block the detail is
+   * about 2800px tall at 390 wide, so on an 844px screen it can never show more than 30% of itself
+   * and a ratio of 0.4 would never be reached. The ratio is therefore not used; the visible height
+   * is compared with the height of the screen instead, and the observer is given a fine set of
+   * thresholds so the callback runs often enough to catch the moment it crosses 40%. */
   if ("IntersectionObserver" in window) {
+    var seenThresholds = [];
+    for (var step = 0; step <= 20; step++) seenThresholds.push(step * 0.05);
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting || entry.intersectionRatio < 0.4) return;
+        if (!entry.isIntersecting) return;
+        var screenHeight = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+        var needed = Math.min(screenHeight, entry.boundingClientRect.height) * 0.4;
+        if (entry.intersectionRect.height < needed) return;
         var item = ITEMS[state.index];
         if (!item || seenDetails[item.id]) return;
         seenDetails[item.id] = true;
         window.track("detail-" + item.id);
       });
-    }, { threshold: [0.4] }).observe(detailEl);
+    }, { threshold: seenThresholds }).observe(detailEl);
   }
 
   /* ---------- Rendering ---------- */
