@@ -1,6 +1,7 @@
 /* Swipe deck: pointer drag, buttons and keyboard.
    Each card shows its size, condition and price. A like is just a like: the piece is saved
-   and the next card comes up, with nothing in between. */
+   and the next card comes up, with nothing in between. Under the card is the current piece's
+   detail: a tap on the card, or scrolling down, takes you there. */
 (function () {
   "use strict";
 
@@ -9,8 +10,10 @@
   var esc = window.esc;
 
   var deckEl = document.getElementById("deck");
+  var stageEl = document.querySelector(".deck-stage");
   var endEl = document.getElementById("deck-end");
   var actionsEl = document.getElementById("actions");
+  var detailEl = document.getElementById("detail");
   var counterEl = document.getElementById("counter");
   var liveEl = document.getElementById("deck-live");
   var btnUndo = document.getElementById("btn-undo");
@@ -18,9 +21,15 @@
   var btnLike = document.getElementById("btn-like");
   var btnRestart = document.getElementById("btn-restart");
 
+  /* Swipe's detail: the name is an h2, Shop this piece is a secondary button because the heart is already
+     the one red thing on the screen, and there is no Save because the heart is the save. */
+  var DETAIL_OPTIONS = { titleLevel: "h2", primaryShop: false, showSave: false };
+
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false;
   var card = null;
+  var barFixed = false;
+  var seenDetails = {};
 
   /* Deck position is kept for this tab only, so "back to swiping" continues where you left off. */
   var state = loadState();
@@ -49,17 +58,107 @@
     var el = document.createElement("article");
     el.className = "card";
     el.dataset.id = item.id;
+    /* The card can be focused and opened from the keyboard, the same as tapping it. */
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", item.name + ", details");
     el.innerHTML =
       '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false">' +
       '<div class="card-info"><h2 class="card-name">' + esc(item.name) + "</h2>" +
       '<p class="card-facts">' + esc(item.size) + " · " + esc(item.condition) + " · " + window.formatPrice(item.price) + "</p></div>" +
       '<span class="stamp stamp--like" aria-hidden="true">I\'d wear it</span>' +
       '<span class="stamp stamp--pass" aria-hidden="true">Not for me</span>';
+    el.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openDetail();
+    });
     return el;
   }
 
+  /* ---------- The detail under the card ---------- */
+
+  /* The detail always belongs to the card on top. When the deck is finished there is nothing to show. */
+  function renderDetail() {
+    var ended = state.index >= ITEMS.length;
+    detailEl.hidden = ended;
+    if (ended) {
+      detailEl.innerHTML = "";
+      return;
+    }
+    window.renderPieceDetail(detailEl, ITEMS[state.index], DETAIL_OPTIONS);
+  }
+
+  /* True once the detail has started to come into the screen; false on the first screen, where the
+     buttons still sit under the card. */
+  function inDetail() {
+    if (detailEl.hidden) return false;
+    return detailEl.getBoundingClientRect().top < window.innerHeight;
+  }
+
+  function openDetail() {
+    if (state.index >= ITEMS.length) return;
+    var header = document.querySelector(".site-header");
+    var top = detailEl.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: calm ? "auto" : "smooth" });
+  }
+
+  /* After a swipe the new card is what matters, so a page that was reading the detail goes back up. */
+  function backToTop() {
+    if (!inDetail()) return;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  }
+
+  /* ---------- Phones: the three buttons stay at the bottom while the detail is on screen ---------- */
+
+  function syncBar() {
+    var ended = state.index >= ITEMS.length;
+    var phone = window.innerWidth < 900;
+    var fixed = !ended && phone && inDetail();
+
+    if (fixed && !barFixed) {
+      /* The stage keeps the height the buttons give up, so the detail does not move under the reader. */
+      var held = actionsEl.offsetHeight + parseFloat(getComputedStyle(actionsEl).marginTop);
+      actionsEl.classList.add("is-fixed");
+      stageEl.style.paddingBottom = held + "px";
+      document.documentElement.style.setProperty("--swipe-bar-h", actionsEl.offsetHeight + "px");
+    } else if (!fixed && barFixed) {
+      actionsEl.classList.remove("is-fixed");
+      stageEl.style.paddingBottom = "";
+    }
+    barFixed = fixed;
+    document.body.classList.toggle("has-swipe-bar", !ended && phone);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      syncBar();
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  /* Counted once per piece, the first time 40% of its detail is on screen. */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.4) return;
+        var item = ITEMS[state.index];
+        if (!item || seenDetails[item.id]) return;
+        seenDetails[item.id] = true;
+        window.track("detail-" + item.id);
+      });
+    }, { threshold: [0.4] }).observe(detailEl);
+  }
+
+  /* ---------- Rendering ---------- */
+
   /* One card at a time: the counter says how many are left, so nothing is stacked behind it. */
-  function render() {
+  function render(opts) {
+    opts = opts || {};
     deckEl.innerHTML = "";
     card = null;
     var ended = state.index >= ITEMS.length;
@@ -70,6 +169,9 @@
       bindDrag(card);
     }
     updateUi();
+    renderDetail();
+    syncBar();
+    if (!opts.keepScroll) backToTop();
   }
 
   function updateUi() {
@@ -119,6 +221,14 @@
       passStamp.style.opacity = String(clamp(-dx / 100, 0, 1));
     });
 
+    /* Not far enough: ease back to the centre, without overshoot (DESIGN.md: no bounce curves). */
+    function settle() {
+      el.style.transition = calm ? "none" : "transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1)";
+      el.style.transform = "none";
+      likeStamp.style.opacity = "0";
+      passStamp.style.opacity = "0";
+    }
+
     function release(event) {
       if (!dragging || (event && event.pointerId !== pointerId)) return;
       dragging = false;
@@ -132,14 +242,17 @@
       if (dx > limit || (dx > 30 && speed > 0.5)) { commit("like"); return; }
       if (dx < -limit || (dx < -30 && speed > 0.5)) { commit("pass"); return; }
 
-      // Not far enough: ease back to the centre, without overshoot (DESIGN.md: no bounce curves).
-      el.style.transition = calm ? "none" : "transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1)";
-      el.style.transform = "none";
-      likeStamp.style.opacity = "0";
-      passStamp.style.opacity = "0";
+      settle();
     }
 
-    el.addEventListener("pointerup", release);
+    /* A press that never moved is a tap: it opens the detail. Anything that moved is a swipe, even a short one. */
+    el.addEventListener("pointerup", function (event) {
+      if (!dragging || event.pointerId !== pointerId) return;
+      var tapped = Math.abs(dx) <= 8 && Math.abs(dy) <= 8;
+      release(event);
+      if (tapped) openDetail();
+    });
+    /* The browser took the gesture over, as it does when a touch scrolls the page: that is not a tap. */
     el.addEventListener("pointercancel", release);
   }
 
@@ -169,9 +282,14 @@
     updateUi();
     announce(dir === "like" ? item.name + " saved to My Matches." : "Passed on " + item.name + ".");
 
+    /* The detail follows the deck at once, and a page that was reading it goes back up to the new card. */
+    renderDetail();
+    syncBar();
+    backToTop();
+
     window.setTimeout(function () {
       busy = false;
-      render();
+      render({ keepScroll: true });
     }, calm ? 0 : 380);
   }
 
@@ -221,10 +339,10 @@
 
   // Coming back from the reveal with the browser's back button: show the deck as it is now.
   window.addEventListener("pageshow", function (event) {
-    if (event.persisted) { busy = false; render(); }
+    if (event.persisted) { busy = false; render({ keepScroll: true }); }
   });
 
-  render();
+  render({ keepScroll: true });
   if (state.index < ITEMS.length) {
     announce(ITEMS[state.index].name + ". Piece 1 of " + ITEMS.length + ".");
   }

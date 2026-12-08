@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reveal</title>
-  <meta name="description" content="The tag shows the size, the measurements, the condition and the price, with styling notes for work, the weekend and every day.">
+  <meta name="description" content="Three ways to wear this piece: for work, for the weekend and for every day.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rewear">
   <meta property="og:title" content="Reveal">
-  <meta property="og:description" content="The tag shows the size, the measurements, the condition and the price, with styling notes for work, the weekend and every day.">
+  <meta property="og:description" content="Three ways to wear this piece: for work, for the weekend and for every day.">
   <meta property="og:image" content="assets/img/item-blazer.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#FFFFFF">
@@ -46,30 +46,25 @@
         <figure class="reveal-photo">
           <img id="piece-photo" src="assets/img/item-blazer.jpg" alt="">
         </figure>
-
-        <section class="notes" id="notes" aria-label="Before you buy"></section>
-
-        <div class="reveal-actions">
-          <a class="btn btn-primary" id="btn-shop" href="matches.html?to=piece">Shop this piece</a>
-          <button class="btn btn-secondary" id="btn-save" type="button" aria-pressed="false">Save to My Matches</button>
-          <a class="text-link" id="link-story" href="stories.html">Read its story</a>
-        </div>
       </div>
 
       <div class="reveal-col reveal-col--copy">
         <header class="reveal-head">
           <h1 id="piece-title"></h1>
+          <p class="piece-facts" id="piece-facts"></p>
         </header>
-
-        <div class="reveal-tag">
-          <div class="tag" id="tag"></div>
-        </div>
 
         <section class="ways" aria-labelledby="ways-title">
           <h2 id="ways-title">Wear it three ways</h2>
           <div class="tabs" role="tablist" aria-label="Occasion" id="tabs"></div>
           <div class="way-panel" id="way-panel" role="tabpanel" tabindex="0"></div>
         </section>
+
+        <div class="reveal-actions">
+          <a class="btn btn-primary" id="btn-shop" href="matches.html?to=piece">Shop this piece</a>
+          <button class="btn btn-secondary" id="btn-save" type="button" aria-pressed="false">Save to My Matches</button>
+          <a class="text-link" id="link-story" href="stories.html">Read its story</a>
+        </div>
 
         <p class="reveal-note"><a class="text-link" href="swipe.html">Back to swiping</a></p>
       </div>

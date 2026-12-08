@@ -64,8 +64,8 @@
       return '<article class="match">' +
         '<button class="match-remove" type="button" data-remove="' + it.id + '" aria-label="Remove ' + esc(it.name) + ' from My Matches">' +
         '<svg data-icon="x" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>' +
-        '<a class="match-photo" href="reveal.html?item=' + it.id + '"><img src="' + it.image + '" alt="' + esc(it.alt) + '" loading="lazy"></a>' +
-        '<a class="match-name" href="reveal.html?item=' + it.id + '">' + esc(it.name) + "</a>" +
+        '<a class="match-photo" href="stories.html?item=' + it.id + '"><img src="' + it.image + '" alt="' + esc(it.alt) + '" loading="lazy"></a>' +
+        '<a class="match-name" href="stories.html?item=' + it.id + '">' + esc(it.name) + "</a>" +
         '<p class="match-sub">' + esc(it.size) + " · " +
         '<span class="match-price">' + window.formatPrice(it.price) + "</span></p>" +
         '<a class="match-shop" href="' + window.exitHref("piece", it) + '">Shop</a></article>';

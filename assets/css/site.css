@@ -173,31 +173,6 @@ blockquote { margin: 0; }
   .footer-grid { grid-template-columns: 200px 1fr; gap: 48px; align-items: start; }
 }
 
-/* ---------- Swing tag (brand mark) ---------- */
-
-.tag {
-  position: relative; background: var(--tag); border: 0;
-  border-radius: var(--r); padding: 34px 24px 22px;
-}
-.tag::before {
-  content: ""; position: absolute; top: 14px; left: 50%; width: 12px; height: 12px; margin-left: -6px;
-  border-radius: 50%; background: var(--bg); border: 1px solid var(--line);
-}
-.tag::after {
-  content: ""; position: absolute; top: -30px; left: 50%; width: 1px; height: 44px;
-  background: var(--accent); transform: rotate(7deg); transform-origin: bottom center;
-}
-.tag-rows { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; font-size: var(--step-small); }
-.tag-rows dt { color: var(--ink-muted); }
-.tag-rows dd { margin: 0; text-align: right; font-family: var(--font-mono); }
-.tag-note { margin-top: 12px; font-size: var(--step-small); color: var(--ink-muted); }
-.tag-price {
-  display: flex; justify-content: space-between; align-items: baseline;
-  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
-  font-size: var(--step-small); color: var(--ink-muted);
-}
-.tag-price .price { font-family: var(--font-mono); font-size: 1rem; font-weight: 500; color: var(--ink); }
-
 /* ---------- Home: hero ---------- */
 
 .hero { padding-block: clamp(28px, 5vw, 64px) clamp(48px, 7vw, 96px); }
@@ -338,6 +313,19 @@ blockquote { margin: 0; }
 .deck-end p { color: var(--ink-muted); margin: 12px auto 24px; max-width: 34ch; }
 .deck-end .btn + .btn { margin-left: 10px; }
 
+/* Phones: while the detail is on screen the three buttons stay at the bottom of the screen, so the next
+   piece can be swiped without scrolling back up. White with one line on top, no shadow.
+   The card stage keeps the height they leave behind, so nothing above the detail jumps. */
+@media (max-width: 899px) {
+  .swipe-actions.is-fixed {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    margin-top: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  /* The page leaves the bar's height free at the bottom, so the end of the detail is never covered. */
+  body.has-swipe-bar .site-footer { padding-bottom: calc(32px + var(--swipe-bar-h, 96px)); }
+}
+
 @media (min-width: 900px) {
   .swipe-layout {
     grid-template-columns: minmax(0, 340px) minmax(0, 400px); justify-content: center; align-items: center;
@@ -360,19 +348,16 @@ blockquote { margin: 0; }
 
 /* ---------- Reveal ---------- */
 
-/* Phones read top to bottom: photo, headline, tag, styling, notes, actions.
+/* Phones read top to bottom: photo, headline, styling, actions.
    Desktop splits the same blocks into two columns of similar height, so neither side runs empty. */
 .reveal-grid { display: grid; grid-template-columns: 1fr; padding-block: var(--page-top) 72px; }
 .reveal-col { display: contents; }
 .reveal-photo { order: 1; margin-bottom: 32px; }
 .reveal-head { order: 2; }
-.reveal-tag { order: 3; margin-top: 40px; max-width: 380px; }
 .ways { order: 4; }
-.notes { order: 5; }
 .reveal-actions { order: 6; }
 .reveal-note { order: 7; }
 .reveal-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); }
-.reveal-tag .tag { width: 100%; }
 .reveal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
 .reveal-note { margin-top: 14px; }
 
@@ -404,10 +389,6 @@ blockquote { margin: 0; }
 }
 .pair a:hover { border-color: var(--ink-muted); }
 .pair img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
-
-.notes { margin-top: 40px; border-top: 1px solid var(--line); }
-.note { padding-block: 14px; border-bottom: 1px solid var(--line); }
-.note strong { font-weight: 600; }
 
 @media (min-width: 900px) {
   .reveal-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
@@ -484,7 +465,7 @@ blockquote { margin: 0; }
 .story-links { margin-top: 40px; }
 .story-links h2 { margin-bottom: 8px; }
 .story-links p { color: var(--ink-muted); max-width: 50ch; }
-.story-links .reveal-actions { margin-top: 20px; }
+.story-links .text-link { display: inline-block; margin-top: 20px; }
 .next-story { margin-top: 32px; }
 @media (min-width: 900px) {
   .story-grid { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 72px; align-items: start; }
@@ -530,6 +511,34 @@ blockquote { margin: 0; }
 .exit-photo { flex: none; width: 96px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); }
 .exit-tag .tag-summary { margin-top: 8px; }
 .exit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+
+/* ---------- Piece detail ---------- */
+
+/* One renderer, two places: under the card on Swipe, beside the photo on Stories.
+   The blocks are told apart by a 1px line and the space above it; no new type sizes. */
+.piece-detail { padding-block: 8px 0; }
+/* On Swipe the detail sits under the card, at a reading width. */
+.swipe-layout + .piece-detail {
+  width: min(100% - 2 * var(--gutter), 640px);
+  margin-inline: auto;
+  padding-block: 8px 56px;
+}
+.detail-price { margin-top: 6px; font-family: var(--font-mono); font-size: 1rem; font-weight: 500; }
+.detail-block { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.detail-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.detail-grade { margin-top: 12px; font-weight: 600; }
+.detail-size { margin-top: 12px; font-family: var(--font-mono); font-size: 1rem; }
+.detail-text { margin-top: 4px; color: var(--ink-muted); max-width: 58ch; }
+.detail-small { margin-top: 12px; font-size: var(--step-small); color: var(--ink-muted); }
+.detail-story-text { max-width: 58ch; }
+.detail-story-text p + p { margin-top: 14px; }
+.detail-photos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; max-width: 520px; }
+.detail-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.detail-photo figcaption { margin-top: 8px; font-size: var(--step-small); color: var(--ink-muted); }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+
+/* Size, condition and price under the headline on Reveal, written the same way as on the Swipe card. */
+.piece-facts { margin-top: 10px; font-family: var(--font-mono); font-size: var(--step-small); color: var(--ink-muted); }
 
 /* ---------- Toast ---------- */
 

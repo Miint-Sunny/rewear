@@ -27,23 +27,14 @@
   setTitle(item.name);
   document.getElementById("piece-title").textContent = item.name;
 
+  /* Size, condition and price under the headline, written the way the Swipe card writes them.
+     The measurements, the condition note and the fabric live in the piece's detail. */
+  document.getElementById("piece-facts").textContent =
+    item.size + " · " + item.condition + " · " + window.formatPrice(item.price);
+
   var photo = document.getElementById("piece-photo");
   photo.src = item.image;
   photo.alt = item.alt;
-
-  /* ---------- The tag ---------- */
-
-  var rows = '<dt>Size</dt><dd>' + esc(item.size) + "</dd>";
-  item.measurements.forEach(function (m) {
-    rows += "<dt>" + esc(m.label) + "</dt><dd>" + esc(m.value) + "</dd>";
-  });
-  rows += "<dt>Condition</dt><dd>" + esc(item.condition) + "</dd>";
-
-  /* The headline already carries the name, so the tag starts at Size. */
-  document.getElementById("tag").innerHTML =
-    '<dl class="tag-rows">' + rows + "</dl>" +
-    '<p class="tag-note">' + esc(item.fabric) + ". " + esc(item.fit) + "</p>" +
-    '<div class="tag-price"><span>Price</span><span class="price">' + window.formatPrice(item.price) + "</span></div>";
 
   /* ---------- Wear it three ways ---------- */
 
@@ -105,17 +96,6 @@
   });
 
   showWay(item.ways[0].key);
-
-  /* ---------- Before you buy ---------- */
-
-  var notes = [
-    "<strong>Condition.</strong> " + esc(item.condition) + ". " + esc(item.conditionNote),
-    "<strong>Fit.</strong> Measurements are taken flat. Compare them with a piece you already own.",
-    "<strong>Returns.</strong> Check the store's exchange policy before you buy."
-  ];
-  document.getElementById("notes").innerHTML = notes.map(function (text) {
-    return '<p class="note">' + text + "</p>";
-  }).join("");
 
   /* ---------- Actions ---------- */
 

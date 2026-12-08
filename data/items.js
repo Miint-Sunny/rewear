@@ -15,7 +15,16 @@
  * Each way may carry `image`, a path to a photograph of that way of wearing the piece. Reveal shows it
  * beside the styling notes; when `image` is empty the notes stand on their own, as they do now.
  * File names follow `assets/img/item-<item id>-<work|weekend|everyday>.jpg` (for example item-blazer-work.jpg),
- * the same rule as ASSETS.md and README.md; the shoot list is in ASSETS.md. */
+ * the same rule as ASSETS.md and README.md; the shoot list is in ASSETS.md.
+ *
+ * Optional detail photographs.
+ *
+ * Each piece has `gallery`, a list of close-up photographs of the piece itself, each one written as
+ *   { src: "assets/img/item-blazer-detail-1.jpg", alt: "Close-up of the left cuff.", caption: "The left cuff." }
+ * `src` is the file, `alt` describes what the photograph shows, `caption` is the line printed under it.
+ * Only add photographs the group has actually shot (the shoot list is in ASSETS.md). Never fill it with the
+ * piece's own main photograph or another piece's picture: the detail shows "More photos" only when there is
+ * something real to show, and no block at all is better than a wrong one. */
 (function () {
   "use strict";
 
@@ -38,6 +47,7 @@
       ],
       condition: "Very good",
       conditionNote: "Soft creasing at the elbows and a faint mark on the left cuff.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -98,6 +108,7 @@
       ],
       condition: "Excellent",
       conditionNote: "The bias has kept its shape. A few fine pulls near the hem.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -157,6 +168,7 @@
       ],
       condition: "Very good",
       conditionNote: "The pleats are crisp. There is a little wear at the waistband.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -216,6 +228,7 @@
       ],
       condition: "Good",
       conditionNote: "Light pilling at the cuffs. One replacement button sits a shade darker.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -275,6 +288,7 @@
       ],
       condition: "Good",
       conditionNote: "Fading at the seams and a softened collar. All the buttons are there.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -335,6 +349,7 @@
       ],
       condition: "Excellent",
       conditionNote: "The crease is clean and the hem is intact.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -395,6 +410,7 @@
       ],
       condition: "Very good",
       conditionNote: "Light wear at the collar and cuffs. The belt is present; the buckle is slightly tarnished.",
+      gallery: [],
       ways: [
         {
           key: "work",
@@ -454,6 +470,7 @@
       ],
       condition: "Very good",
       conditionNote: "One small pull near the collar. The buttons are original.",
+      gallery: [],
       ways: [
         {
           key: "work",
