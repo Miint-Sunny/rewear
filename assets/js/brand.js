@@ -19,8 +19,6 @@
       /* The Facebook series link on Stories. Empty hides that link; fill it once the group has the page address. */
       facebook: ""
     },
-    /* First line of the sheet that opens after a like on Swipe. */
-    matchLine: "Plenty of wear left in me.",
     /* Added to the footer note on every page. Empty leaves the note as it is. */
     contentNote: "Photos are AI-generated and the stories are examples.",
     /* GoatCounter site code, for example "rewear". Empty loads no script and sends nothing. */

@@ -299,15 +299,20 @@ blockquote { margin: 0; }
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--r);
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
   cursor: grab; will-change: transform;
+  /* Photo on top, name and facts below; a long name takes a second line and the photo gives up the room. */
+  display: flex; flex-direction: column;
 }
 /* The only shadow on the site: it tells you the card has been picked up. */
 .card.is-dragging { cursor: grabbing; box-shadow: 0 18px 40px -14px rgba(17, 17, 17, 0.28); }
-.card img { width: 100%; height: calc(100% - 72px); object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.card img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .card-info {
-  height: 72px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  flex: none; min-height: 72px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
   border-top: 1px solid var(--line);
 }
 .card-name { font-size: var(--step-h2); font-weight: 600; line-height: 1.15; }
+/* Size, condition and price sit on the card, so a like is decided with them in view. */
+.card-facts { font-family: var(--font-mono); font-size: var(--step-small); color: var(--ink-muted); }
+.card-facts { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stamp {
   position: absolute; top: 26px; padding: 6px 14px; border: 2px solid var(--ink); border-radius: var(--r-pill);
   background: var(--bg); font-size: var(--step-small); font-weight: 600;
@@ -344,28 +349,7 @@ blockquote { margin: 0; }
   .deck { --deck-chrome: 300px; }
 }
 
-/* ---------- Swipe: the reveal sheet ---------- */
-
-/* A like stays on the swipe page: the sheet slides up from the bottom on phones and sits centred on desktop. */
-.sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
-.sheet-scrim { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.5); }
-.sheet-panel {
-  position: relative; width: 100%;
-  padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-  background: var(--bg); border-radius: 8px 8px 0 0;
-  transform: translateY(100%);
-  transition: transform 0.2s var(--ease-out);
-}
-.sheet.is-open .sheet-panel { transform: translateY(0); }
-.sheet-title { font-size: var(--step-h2); margin-bottom: 6px; }
-.sheet-actions { display: grid; gap: 10px; margin-top: 22px; }
-.sheet-open { overflow: hidden; }
-@media (min-width: 700px) {
-  .sheet { align-items: center; padding: 24px; }
-  .sheet-panel { max-width: 420px; padding: 32px; border-radius: 8px; transform: translateY(16px); }
-}
-
-/* The tag summary: size, condition and price. Shared by the sheet and the poster answer. */
+/* The tag summary: size, condition and price. Shared by the poster answer and the exit screen. */
 .summary-name { font-size: 1rem; font-weight: 600; }
 .tag-summary {
   display: grid; grid-template-columns: auto 1fr; gap: 6px 16px;

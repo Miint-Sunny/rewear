@@ -107,7 +107,7 @@
 
   window.formatPrice = function (amount) { return BRAND.currency + amount; };
 
-  /* The three-line tag summary: size, condition and price. Shared by the swipe sheet and the poster answer. */
+  /* The three-line tag summary: size, condition and price. Shared by the poster answer and the exit screen. */
   window.tagSummary = function (piece) {
     return "<dt>Size</dt><dd>" + window.esc(piece.size) + "</dd>" +
       "<dt>Condition</dt><dd>" + window.esc(piece.condition) + "</dd>" +

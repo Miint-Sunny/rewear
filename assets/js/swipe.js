@@ -1,5 +1,6 @@
 /* Swipe deck: pointer drag, buttons and keyboard.
-   Prices, sizes and stories are deliberately absent here; they are revealed after a match. */
+   Each card shows its size, condition and price. A like is just a like: the piece is saved
+   and the next card comes up, with nothing in between. */
 (function () {
   "use strict";
 
@@ -16,14 +17,6 @@
   var btnPass = document.getElementById("btn-pass");
   var btnLike = document.getElementById("btn-like");
   var btnRestart = document.getElementById("btn-restart");
-  var sheetEl = document.getElementById("sheet");
-  var sheetTitle = document.getElementById("sheet-title");
-  var sheetPanel = document.getElementById("sheet-panel");
-  var sheetName = document.getElementById("sheet-name");
-  var sheetSummary = document.getElementById("sheet-summary");
-  var sheetGo = document.getElementById("sheet-go");
-  var sheetKeep = document.getElementById("sheet-keep");
-  var sheetOpen = false;
 
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false;
@@ -58,7 +51,8 @@
     el.dataset.id = item.id;
     el.innerHTML =
       '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false">' +
-      '<div class="card-info"><h2 class="card-name">' + esc(item.name) + "</h2></div>" +
+      '<div class="card-info"><h2 class="card-name">' + esc(item.name) + "</h2>" +
+      '<p class="card-facts">' + esc(item.size) + " · " + esc(item.condition) + " · " + window.formatPrice(item.price) + "</p></div>" +
       '<span class="stamp stamp--like" aria-hidden="true">I\'d wear it</span>' +
       '<span class="stamp stamp--pass" aria-hidden="true">Not for me</span>';
     return el;
@@ -152,7 +146,7 @@
   /* ---------- Swiping ---------- */
 
   function commit(dir) {
-    if (busy || sheetOpen || state.index >= ITEMS.length || !card) return;
+    if (busy || state.index >= ITEMS.length || !card) return;
     busy = true;
 
     var top = card;
@@ -173,17 +167,16 @@
       window.rememberItem(item.id);
     }
     updateUi();
-    announce(dir === "like" ? "Matched with " + item.name + "." : "Passed on " + item.name + ".");
+    announce(dir === "like" ? item.name + " saved to My Matches." : "Passed on " + item.name + ".");
 
     window.setTimeout(function () {
       busy = false;
       render();
-      if (dir === "like") openSheet(item);
     }, calm ? 0 : 380);
   }
 
   function undo() {
-    if (busy || sheetOpen || !state.history.length) return;
+    if (busy || !state.history.length) return;
     busy = true;
 
     var last = state.history.pop();
@@ -206,56 +199,6 @@
     window.setTimeout(function () { busy = false; }, calm ? 0 : 400);
   }
 
-  /* ---------- The reveal sheet ---------- */
-
-  /* A like no longer leaves the page: the sheet opens with the line from brand.js and offers the reveal. */
-  function openSheet(item) {
-    sheetTitle.textContent = BRAND.matchLine;
-    sheetName.textContent = item.name;
-    sheetSummary.innerHTML = window.tagSummary(item);
-    sheetGo.setAttribute("href", "reveal.html?item=" + encodeURIComponent(item.id));
-    sheetEl.hidden = false;
-    void sheetEl.offsetWidth;
-    sheetEl.classList.add("is-open");
-    sheetOpen = true;
-    document.body.classList.add("sheet-open");
-    sheetPanel.focus();
-  }
-
-  function closeSheet() {
-    if (!sheetOpen) return;
-    sheetOpen = false;
-    sheetEl.classList.remove("is-open");
-    document.body.classList.remove("sheet-open");
-    window.setTimeout(function () {
-      if (!sheetOpen) sheetEl.hidden = true;
-    }, calm ? 0 : 220);
-    /* Focus goes back to the like button, or to the end-of-rail action when that button is disabled. */
-    var back = btnLike.disabled ? endEl.querySelector("a") : btnLike;
-    if (back) back.focus();
-  }
-
-  sheetKeep.addEventListener("click", closeSheet);
-
-  /* While the sheet is open, focus stays inside it and Escape means "Keep swiping". */
-  document.addEventListener("keydown", function (event) {
-    if (!sheetOpen) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeSheet();
-      return;
-    }
-    if (event.key !== "Tab") return;
-    var focusable = Array.prototype.slice.call(sheetPanel.querySelectorAll("a[href], button:not([disabled])"));
-    if (!focusable.length) return;
-    var index = focusable.indexOf(document.activeElement);
-    var next = event.shiftKey
-      ? (index <= 0 ? focusable.length - 1 : index - 1)
-      : (index === -1 || index === focusable.length - 1 ? 0 : index + 1);
-    event.preventDefault();
-    focusable[next].focus();
-  });
-
   /* ---------- Controls ---------- */
 
   btnPass.addEventListener("click", function () { commit("pass"); });
@@ -268,7 +211,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
-    if (sheetOpen || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     var tag = event.target && event.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (event.key === "ArrowLeft") { event.preventDefault(); commit("pass"); }
