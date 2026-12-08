@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swipe to Match</title>
+  <meta name="description" content="Drag right on the pieces you would wear and left on the ones you would not. Prices and sizes come after you match.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rewear">
+  <meta property="og:title" content="Swipe to Match">
+  <meta property="og:description" content="Eight pre-loved pieces. Swipe right on the ones you would wear.">
+  <meta property="og:image" content="assets/img/item-blazer.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Rewear, home">
+        <svg viewBox="0 0 18 22" aria-hidden="true" focusable="false"><path d="M3 1.5h12A1.5 1.5 0 0 1 16.5 3v16a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V3A1.5 1.5 0 0 1 3 1.5z" fill="currentColor"/><circle cx="9" cy="6.2" r="1.8" fill="#FFFFFF"/></svg>
+        <span data-brand></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="swipe.html" aria-current="page">Swipe</a>
+          <a href="stories.html">Stories</a>
+        </div>
+        <a class="nav-matches" href="matches.html">My Matches <span class="count" data-match-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript><p class="wrap noscript">This page needs JavaScript to show the rail.</p></noscript>
+    <div class="wrap swipe-layout">
+      <div class="swipe-copy">
+        <h1>Swipe to match.</h1>
+        <div class="swipe-meta">
+          <p class="counter" id="counter">1 / 8</p>
+          <p class="swipe-how">Drag right to wear, left to pass.</p>
+        </div>
+        <p class="sr-only" id="deck-live" aria-live="polite"></p>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck" id="deck"></div>
+
+        <div class="deck-end" id="deck-end" hidden>
+          <h2>That is the whole rail.</h2>
+          <p>Start again, or look at what you saved.</p>
+          <a class="btn btn-primary" href="matches.html">See My Matches</a>
+          <button class="btn btn-secondary" id="btn-restart" type="button">Start over</button>
+        </div>
+
+        <div class="swipe-actions" id="actions">
+          <button class="swipe-btn" id="btn-undo" type="button" aria-label="Undo last swipe (Z)" title="Undo (Z)">
+            <svg data-icon="arrow-counter-clockwise" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg>
+          </button>
+          <button class="swipe-btn" id="btn-pass" type="button" aria-label="Not for me (left arrow)" title="Not for me (left arrow)">
+            <svg data-icon="x" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+          </button>
+          <button class="swipe-btn swipe-btn--like" id="btn-like" type="button" aria-label="I'd wear it (right arrow)" title="I'd wear it (right arrow)">
+            <svg data-icon="heart" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-scrim" id="sheet-scrim"></div>
+      <div class="sheet-panel" id="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-describedby="sheet-summary" tabindex="-1">
+        <h2 class="sheet-title" id="sheet-title"></h2>
+        <p class="summary-name" id="sheet-name"></p>
+        <dl class="tag-summary" id="sheet-summary"></dl>
+        <div class="sheet-actions">
+          <a class="btn btn-primary" id="sheet-go" href="reveal.html">See how to wear it</a>
+          <button class="btn btn-secondary" id="sheet-keep" type="button">Keep swiping</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="wordmark" href="index.html" aria-label="Rewear, home"><span data-brand></span></a>
+        <nav class="footer-nav footer-nav--shop" aria-label="Shopping">
+          <a data-link="shopOnline" href="matches.html?to=online">Shop online</a>
+          <a data-link="visitStore" href="matches.html?to=store">Visit a store</a>
+          <a data-link="sell" href="matches.html?to=sell">Sell your pre-loved</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <p>A student campaign concept. The brand name has been changed and this is not an official site.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/brand.js"></script>
+  <script src="assets/js/stats.js"></script>
+  <script src="data/items.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/swipe.js"></script>
+</body>
+</html>

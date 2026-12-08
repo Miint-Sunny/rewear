@@ -1,0 +1,42 @@
+/* Brand configuration. The brand name is defined here and nowhere else.
+   Change `name` below and every page, title, footer and share message follows. */
+(function () {
+  "use strict";
+
+  var BRAND = {
+    name: "Rewear",
+    campaign: "Rethink Pre-Loved",
+    tagline: "Make every wear count.",
+    keyMessage: "Pre-loved, not less valuable.",
+    currency: "S$",
+    links: {
+      /* "Shop online" in every footer and the Shop online card on My Matches. */
+      shopOnline: "matches.html?to=online",
+      /* "Visit a store" in every footer and the Visit a store card on My Matches. */
+      visitStore: "matches.html?to=store",
+      /* "Sell your pre-loved" in every footer and the Sell card on My Matches. */
+      sell: "matches.html?to=sell",
+      /* The Facebook series link on Stories. Empty hides that link; fill it once the group has the page address. */
+      facebook: ""
+    },
+    /* First line of the sheet that opens after a like on Swipe. */
+    matchLine: "Plenty of wear left in me.",
+    /* Added to the footer note on every page. Empty leaves the note as it is. */
+    contentNote: "Photos are AI-generated and the stories are examples.",
+    /* GoatCounter site code, for example "rewear". Empty loads no script and sends nothing. */
+    analytics: { goatcounter: "" }
+  };
+
+  function slug(value) {
+    return String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  BRAND.slug = slug(BRAND.name);
+  BRAND.keys = {
+    matches: BRAND.slug + ".matches.v1",
+    lastViewed: BRAND.slug + ".last-viewed.v1",
+    deck: BRAND.slug + ".deck.v1"
+  };
+
+  window.BRAND = BRAND;
+})();
