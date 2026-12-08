@@ -374,9 +374,10 @@ blockquote { margin: 0; }
 .way-panel.has-photo { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .way-photo { border-radius: var(--r); overflow: hidden; }
 .way-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* On a phone the photograph takes the full column, like the main photograph above it.
+   (It was capped at 320px before any way had a photo; in a 350px column that left a gap on the right.) */
 @media (max-width: 599px) {
   .way-panel.has-photo { grid-template-columns: 1fr; }
-  .way-photo { max-width: 320px; }
 }
 .way-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .way-note { margin-top: 8px; color: var(--ink-muted); max-width: 48ch; }
