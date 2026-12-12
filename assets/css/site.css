@@ -117,11 +117,11 @@ blockquote { margin: 0; }
 }
 .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
 
-.wordmark {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
-}
-.wordmark svg { width: 18px; height: 22px; }
+.wordmark { display: inline-flex; align-items: center; text-decoration: none; }
+/* The logo is an image (assets/logo/, made by docs/tools/make-logo.sh). In the header it is
+   23.25px high, the height of the old text wordmark, so the header keeps its height. */
+.wordmark img { display: block; width: auto; height: 23.25px; }
+.site-footer .wordmark img { height: 64px; }
 
 .site-nav { display: flex; align-items: center; gap: 32px; }
 .nav-links { display: flex; gap: 32px; }

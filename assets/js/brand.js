@@ -1,5 +1,7 @@
 /* Brand configuration. The brand name is defined here and nowhere else.
-   Change `name` below and every page, title, footer and share message follows. */
+   Change `name` below and every page, title, footer and share message follows.
+   The logo images in assets/logo/ also spell the name, so a new name needs new logo files
+   (docs/tools/make-logo.sh). */
 (function () {
   "use strict";
 
