@@ -15,10 +15,8 @@
     document.getElementById("piece-view").hidden = true;
     document.getElementById("poster-view").hidden = false;
     setTitle("Look B is pre-loved");
-    var look = window.LOOKS.b;
-    document.getElementById("poster-tag").innerHTML =
-      '<p class="summary-name">' + esc(look.name) + "</p>" +
-      '<dl class="tag-summary">' + window.tagSummary(look) + "</dl>";
+    /* Look B's piece: its name, price, size and condition, right under its photograph. */
+    document.getElementById("poster-label").innerHTML = window.pieceLabel(window.LOOKS.b, { inLink: true, meta: true });
     return;
   }
 
@@ -27,10 +25,10 @@
   setTitle(item.name);
   document.getElementById("piece-title").textContent = item.name;
 
-  /* Size, condition and price under the headline, written the way the Swipe card writes them.
+  /* The price right under the headline, then size and condition the way the Swipe card writes them.
      The measurements, the condition note and the fabric live in the piece's detail. */
-  document.getElementById("piece-facts").textContent =
-    item.size + " · " + item.condition + " · " + window.formatPrice(item.price);
+  document.getElementById("piece-price").textContent = window.formatPrice(item.price);
+  document.getElementById("piece-facts").textContent = window.metaText(item);
 
   var photo = document.getElementById("piece-photo");
   photo.src = item.image;
@@ -52,7 +50,8 @@
     var pair = way.pair.map(function (id) {
       var other = window.itemById(id);
       if (!other) return "";
-      return '<a href="reveal.html?item=' + other.id + '"><img src="' + other.image + '" alt="" loading="lazy"><span>' + esc(other.name) + "</span></a>";
+      return '<a href="reveal.html?item=' + other.id + '"><img src="' + other.image + '" alt="" loading="lazy">' +
+        "<span>" + window.pieceLabel(other, { inLink: true }) + "</span></a>";
     }).join("");
 
     /* A way may carry a photograph of that styling. Without one the notes stand on their own. */

@@ -24,9 +24,14 @@
     }
   });
 
-  /* Only reachable once the group has filled in the Facebook address, because the link is hidden until then. */
-  document.querySelectorAll('[data-link="facebook"]').forEach(function (el) {
-    el.addEventListener("click", function () { window.track("facebook"); });
+  /* Instagram: the handle next to the footer link is read from the address, the footer's Follow us column goes
+     away with the link when brand.js has no address, and a click is counted. */
+  var instagram = BRAND.links.instagram;
+  var handle = instagram ? "@" + (new URL(instagram).pathname.split("/").filter(Boolean)[0] || "") : "";
+  document.querySelectorAll('[data-handle="instagram"]').forEach(function (el) { el.textContent = handle; });
+  document.querySelectorAll("[data-social]").forEach(function (el) { el.hidden = !instagram; });
+  document.querySelectorAll('[data-link="instagram"]').forEach(function (el) {
+    el.addEventListener("click", function () { window.track("instagram"); });
   });
 
   document.title = BRAND.name + " | " + document.title;
@@ -107,11 +112,31 @@
 
   window.formatPrice = function (amount) { return BRAND.currency + amount; };
 
-  /* The three-line tag summary: size, condition and price. Shared by the poster answer and the exit screen. */
-  window.tagSummary = function (piece) {
-    return "<dt>Size</dt><dd>" + window.esc(piece.size) + "</dd>" +
-      "<dt>Condition</dt><dd>" + window.esc(piece.condition) + "</dd>" +
-      "<dt>Price</dt><dd>" + window.formatPrice(piece.price) + "</dd>";
+  /* ---------- Name and price: the label under every photo of a piece for sale ---------- */
+
+  /* Size and condition, the way the Swipe card writes them. */
+  window.metaText = function (piece) { return piece.size + " · " + piece.condition; };
+
+  /* DESIGN.md 「品名和价格」: the piece's name, then its price on the next line in the same size, weight and
+   * ink, then, where the visitor decides (the Swipe card, My Matches, the exit screen, the poster answer),
+   * size and condition in grey DM Mono. Every place builds its label here, so they all read the same.
+   *
+   * options:
+   *   nameTag    element for the name: "span" (default), "a" (the name is the link), "h2" or "p"
+   *   href       the name's link, with nameTag "a"
+   *   nameClass  an extra class for the name element
+   *   meta       true adds size and condition
+   *   inLink     true when the whole label sits inside a link, so it is built from spans only
+   */
+  window.pieceLabel = function (piece, options) {
+    var o = options || {};
+    var nameTag = o.nameTag || "span";
+    var line = o.inLink ? "span" : "p";
+    var nameAttrs = ' class="label-name' + (o.nameClass ? " " + o.nameClass : "") + '"' +
+      (nameTag === "a" ? ' href="' + window.esc(o.href) + '"' : "");
+    return "<" + nameTag + nameAttrs + ">" + window.esc(piece.name) + "</" + nameTag + ">" +
+      "<" + line + ' class="label-price">' + window.formatPrice(piece.price) + "</" + line + ">" +
+      (o.meta ? "<" + line + ' class="label-meta">' + window.esc(window.metaText(piece)) + "</" + line + ">" : "");
   };
 
   /* The exit screen lives on My Matches: one address per kind, plus the piece when a single one is being bought. */
@@ -174,7 +199,7 @@
     var photoCount = 0;
 
     var blocks = {
-      /* Name and price. The price is a tag value, so it is set in DM Mono. */
+      /* Name and price, the price right under the name and set like a heading (DESIGN.md 「品名和价格」). */
       head: function () {
         return '<header class="detail-head">' +
           "<" + nameTag + ' class="detail-name">' + window.esc(item.name) + "</" + nameTag + ">" +
@@ -293,7 +318,16 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2600);
   };
 
-  /* ---------- Home: pieces on the rail, story teaser ---------- */
+  /* ---------- Home: the pieces in the hero photo, the rail, the story teaser ---------- */
+
+  /* The hero photograph shows two pieces on the rail; their names and prices sit under it. */
+  var shopLook = document.getElementById("shop-look");
+  if (shopLook) {
+    shopLook.innerHTML = ["blazer", "wide-trousers"].map(function (id) {
+      var it = window.itemById(id);
+      return '<a href="stories.html?item=' + it.id + '">' + window.pieceLabel(it, { inLink: true }) + "</a>";
+    }).join("");
+  }
 
   var featured = document.getElementById("featured");
   if (featured) {
@@ -302,13 +336,15 @@
       /* A piece on the rail opens its detail, the same one Swipe shows under the card. */
       return '<a class="piece" href="stories.html?item=' + it.id + '">' +
         '<div class="piece-photo"><img src="' + it.image + '" alt="' + window.esc(it.alt) + '" loading="lazy"></div>' +
-        '<span class="piece-name">' + window.esc(it.name) + "</span></a>";
+        window.pieceLabel(it, { inLink: true }) + "</a>";
     }).join("");
   }
 
   var teaser = document.getElementById("teaser");
   if (teaser) {
     var coat = window.itemById("trench");
+    var teaserLabel = document.getElementById("teaser-label");
+    if (teaserLabel) teaserLabel.innerHTML = '<a href="stories.html?item=' + coat.id + '">' + window.pieceLabel(coat, { inLink: true }) + "</a>";
     teaser.innerHTML =
       '<blockquote class="teaser-quote">“' + window.esc(coat.story.quote) + '”</blockquote>' +
       '<p class="teaser-by">' + window.esc(coat.story.owner) + ", on the " + window.esc(coat.name.toLowerCase()) + "</p>" +

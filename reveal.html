@@ -52,7 +52,8 @@
       <div class="reveal-col reveal-col--copy">
         <header class="reveal-head">
           <h1 id="piece-title"></h1>
-          <p class="piece-facts" id="piece-facts"></p>
+          <p class="detail-price" id="piece-price"></p>
+          <p class="label-meta piece-facts" id="piece-facts"></p>
         </header>
 
         <section class="ways" aria-labelledby="ways-title">
@@ -81,7 +82,6 @@
         <div class="poster-answer-copy">
           <h1>Look B is <span class="nowrap">pre-loved.</span></h1>
           <p>Same street, same morning, the same outfit on paper. One blazer came straight from a shop, the other has already been worn.</p>
-          <div class="poster-tag" id="poster-tag"></div>
           <div class="reveal-actions">
             <a class="btn btn-primary" href="swipe.html">Find your own match</a>
           </div>
@@ -92,8 +92,8 @@
             <figcaption>Look A</figcaption>
           </figure>
           <figure class="look look--answer">
-            <img src="assets/img/look-b.jpg" alt="A woman stands on the same shophouse street, wearing a camel blazer, white t-shirt, blue jeans and white sneakers.">
-            <figcaption>Look B</figcaption>
+            <div class="look-photo"><img src="assets/img/look-b.jpg" alt="A woman stands on the same shophouse street, wearing a camel blazer, white t-shirt, blue jeans and white sneakers."></div>
+            <figcaption>Look B<span class="look-label" id="poster-label"></span></figcaption>
           </figure>
         </div>
       </div>
@@ -103,12 +103,34 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
-        <a class="wordmark" href="index.html" aria-label="Rewear, home"><img src="assets/logo/rewear-logo.png" alt="" width="230" height="192"><span class="sr-only" data-brand></span></a>
-        <nav class="footer-nav footer-nav--shop" aria-label="Shopping">
-          <a data-link="shopOnline" href="matches.html?to=online">Shop online</a>
-          <a data-link="visitStore" href="matches.html?to=store">Visit a store</a>
-          <a data-link="sell" href="matches.html?to=sell">Sell your pre-loved</a>
+        <section class="footer-about" aria-labelledby="footer-about-title">
+          <a class="wordmark" href="index.html" aria-label="Rewear, home"><img src="assets/logo/rewear-logo.png" alt="" width="230" height="192"><span class="sr-only" data-brand></span></a>
+          <h2 class="footer-title" id="footer-about-title">About us</h2>
+          <p class="footer-text">Rewear sells pre-loved clothes in Singapore, online and in our stores. Every piece on the rail comes with its condition, its measurements and the story of the person who wore it first.</p>
+        </section>
+        <nav class="footer-col" aria-labelledby="footer-explore-title">
+          <h2 class="footer-title" id="footer-explore-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="swipe.html">Swipe</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="matches.html">My Matches</a></li>
+          </ul>
         </nav>
+        <nav class="footer-col footer-nav--shop" aria-labelledby="footer-shop-title">
+          <h2 class="footer-title" id="footer-shop-title">Shop</h2>
+          <ul class="footer-links">
+            <li><a data-link="shopOnline" href="matches.html?to=online">Shop online</a></li>
+            <li><a data-link="visitStore" href="matches.html?to=store">Visit a store</a></li>
+            <li><a data-link="sell" href="matches.html?to=sell">Sell your pre-loved</a></li>
+          </ul>
+        </nav>
+        <section class="footer-col" data-social aria-labelledby="footer-follow-title">
+          <h2 class="footer-title" id="footer-follow-title">Follow us</h2>
+          <ul class="footer-links">
+            <li><a data-link="instagram" href="https://www.instagram.com/rewear3001/" target="_blank" rel="noopener">Instagram <span data-handle="instagram">@rewear3001</span></a></li>
+          </ul>
+        </section>
       </div>
       <div class="footer-note">
         <p>A student campaign concept. The brand name has been changed and this is not an official site.</p>

@@ -18,8 +18,9 @@
       visitStore: "matches.html?to=store",
       /* "Sell your pre-loved" in every footer and the Sell card on My Matches. */
       sell: "matches.html?to=sell",
-      /* The Facebook series link on Stories. Empty hides that link; fill it once the group has the page address. */
-      facebook: ""
+      /* The group's Instagram (user 12-21). "Follow us" in every footer and the series link on Stories.
+         The handle shown next to it is read from this address. Empty hides both. */
+      instagram: "https://www.instagram.com/rewear3001/"
     },
     /* Added to the footer note on every page. Empty leaves the note as it is. */
     contentNote: "Photos are AI-generated and the stories are examples.",

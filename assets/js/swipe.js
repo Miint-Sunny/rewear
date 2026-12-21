@@ -1,5 +1,5 @@
 /* Swipe deck: pointer drag, buttons and keyboard.
-   Each card shows its size, condition and price. A like is just a like: the piece is saved
+   Each card shows the piece's name, its price on the next line, then size and condition. A like is just a like: the piece is saved
    and the next card comes up, with nothing in between. Under the card is the current piece's
    detail: a tap on the card, or scrolling down, takes you there. */
 (function () {
@@ -63,8 +63,7 @@
     el.setAttribute("aria-label", item.name + ", details");
     el.innerHTML =
       '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false">' +
-      '<div class="card-info"><h2 class="card-name">' + esc(item.name) + "</h2>" +
-      '<p class="card-facts">' + esc(item.size) + " · " + esc(item.condition) + " · " + window.formatPrice(item.price) + "</p></div>" +
+      '<div class="card-info">' + window.pieceLabel(item, { nameTag: "h2", nameClass: "card-name", meta: true }) + "</div>" +
       '<span class="stamp stamp--like" aria-hidden="true">I\'d wear it</span>' +
       '<span class="stamp stamp--pass" aria-hidden="true">Not for me</span>';
     el.addEventListener("keydown", function (event) {
