@@ -119,7 +119,7 @@ blockquote { margin: 0; }
 .label-name { text-decoration: none; }
 .label-price { margin-top: 2px; white-space: nowrap; }
 .label-meta { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: var(--step-small); color: var(--ink-muted); }
-a:hover > .label-name, a.label-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:hover .label-name, a.label-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Header ---------- */
 
@@ -310,9 +310,10 @@ a:hover > .label-name, a.label-name:hover { text-decoration: underline; text-und
 .card-info { flex: none; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
 .card-info .label-name, .card-info .label-price { font-size: var(--step-h2); line-height: 1.15; letter-spacing: -0.01em; }
 .card-info .label-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* A short screen (a phone browser with its toolbars showing, about 390x664) shrinks the deck to about 220px,
-   so the card and the buttons still fit. At that width the h2 size wraps most names onto two lines and the
-   photo keeps only about 60% of the card, so a narrow card sets its name and price at the body size. */
+/* The deck is sized from the page height a browser leaves with its toolbars showing (svh): 220px wide at
+   390x664, and under 300px on a phone whenever that height is less than about 764px, which is what most phone
+   browsers are expected to leave. At that width the h2 size wraps most names onto two lines and the photo keeps
+   only about 60% of the card, so a narrow card sets its name and price at the body size. */
 .deck { container-type: inline-size; }
 @container (max-width: 300px) {
   .card-info { padding: 10px 12px 12px; }
@@ -480,7 +481,6 @@ a:hover > .label-name, a.label-name:hover { text-decoration: underline; text-und
 .story-grid { display: grid; gap: 12px; grid-template-columns: 1fr; padding-block: var(--page-top) 72px; }
 .story-photo { border-radius: var(--r); overflow: hidden; }
 .story-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transform: scale(1.22); transform-origin: 50% 20%; }
-.story-body h1 { margin-bottom: 14px; }
 .story-owner { color: var(--ink-muted); }
 .story-quote { margin-block: 28px; font-family: var(--font-display); font-weight: 600; font-size: var(--step-h2); line-height: 1.14; letter-spacing: -0.035em; }
 .story-body > p { max-width: 58ch; }

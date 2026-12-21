@@ -19,7 +19,8 @@
       /* "Sell your pre-loved" in every footer and the Sell card on My Matches. */
       sell: "matches.html?to=sell",
       /* The group's Instagram (user 12-21). "Follow us" in every footer and the series link on Stories.
-         The handle shown next to it is read from this address. Empty hides both. */
+         Write the full address, instagram.com/name or @name; the handle in the footer is read from it.
+         Empty hides both. */
       instagram: "https://www.instagram.com/rewear3001/"
     },
     /* Added to the footer note on every page. Empty leaves the note as it is. */

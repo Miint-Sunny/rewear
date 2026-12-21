@@ -9,6 +9,12 @@
     el.textContent = BRAND.name;
   });
 
+  /* links.instagram can be the full address, the address without https://, or @name. The account name is read
+     from it and the full address is written back, so the links below always get a complete one. Anything else
+     counts as empty, and an empty one hides them. */
+  var account = /^\s*(?:(?:https?:\/\/)?(?:www\.)?instagram\.com\/|@)([\w.]+)\/?(?:[?#].*)?\s*$/i.exec(BRAND.links.instagram);
+  BRAND.links.instagram = account ? "https://www.instagram.com/" + account[1] + "/" : "";
+
   /* An address inside the site opens in this window, an http(s) address in a new one, an empty one hides the link. */
   document.querySelectorAll("[data-link]").forEach(function (el) {
     var href = BRAND.links[el.getAttribute("data-link")];
@@ -24,12 +30,10 @@
     }
   });
 
-  /* Instagram: the handle next to the footer link is read from the address, the footer's Follow us column goes
-     away with the link when brand.js has no address, and a click is counted. */
-  var instagram = BRAND.links.instagram;
-  var handle = instagram ? "@" + (new URL(instagram).pathname.split("/").filter(Boolean)[0] || "") : "";
-  document.querySelectorAll('[data-handle="instagram"]').forEach(function (el) { el.textContent = handle; });
-  document.querySelectorAll("[data-social]").forEach(function (el) { el.hidden = !instagram; });
+  /* Instagram: the handle sits next to the footer link, the footer's Follow us column goes away with the link,
+     and a click is counted. */
+  document.querySelectorAll('[data-handle="instagram"]').forEach(function (el) { el.textContent = account ? "@" + account[1] : ""; });
+  document.querySelectorAll("[data-social]").forEach(function (el) { el.hidden = !account; });
   document.querySelectorAll('[data-link="instagram"]').forEach(function (el) {
     el.addEventListener("click", function () { window.track("instagram"); });
   });
