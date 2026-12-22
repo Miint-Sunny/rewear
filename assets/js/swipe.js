@@ -58,9 +58,10 @@
     var el = document.createElement("article");
     el.className = "card";
     el.dataset.id = item.id;
-    /* The card can be focused and opened from the keyboard, the same as tapping it. */
+    /* The card can be focused and opened from the keyboard, the same as tapping it. Its name for screen readers
+       has the price too: the two always go together. */
     el.setAttribute("tabindex", "0");
-    el.setAttribute("aria-label", item.name + ", details");
+    el.setAttribute("aria-label", item.name + ", " + window.formatPrice(item.price) + ", details");
     el.innerHTML =
       '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false" style="--focus: ' + window.photoFocus(item) + '">' +
       '<div class="card-info">' + window.pieceLabel(item, { nameTag: "h2", nameClass: "card-name", meta: true }) + "</div>" +
@@ -356,6 +357,6 @@
 
   render({ keepScroll: true });
   if (state.index < ITEMS.length) {
-    announce(ITEMS[state.index].name + ". Piece 1 of " + ITEMS.length + ".");
+    announce(ITEMS[state.index].name + ". Piece " + (state.index + 1) + " of " + ITEMS.length + ".");
   }
 })();
