@@ -1,4 +1,4 @@
-/* Analytics: GoatCounter, installed but silent until brand.js carries a site code.
+/* Analytics: GoatCounter, on while brand.js carries a site code and silent without one.
    Page views are counted by count.js itself; this file adds the events the pages ask for. */
 (function () {
   "use strict";

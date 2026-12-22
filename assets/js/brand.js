@@ -25,8 +25,9 @@
     },
     /* Added to the footer note on every page. Empty leaves the note as it is. */
     contentNote: "Photos are AI-generated and the stories are examples.",
-    /* GoatCounter site code, for example "rewear". Empty loads no script and sends nothing. */
-    analytics: { goatcounter: "" }
+    /* GoatCounter site code: visits are counted at https://rewear3001.goatcounter.com.
+       Empty loads no script and sends nothing. */
+    analytics: { goatcounter: "rewear3001" }
   };
 
   function slug(value) {
