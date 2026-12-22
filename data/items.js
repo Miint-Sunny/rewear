@@ -7,6 +7,12 @@
  *
  * Photographs are AI-generated stand-ins for the group's own shoot, not real listings. Each piece has a main photograph, three styling photographs (one for each way of wearing it) and two detail photographs (a condition close-up and the size label). The user approved the stand-ins on 2026-12-09, and each one was generated from the piece's own main photograph so that the garment stays the same. The group's own photographs replace them file for file, under the same names; the shoot list is in ASSETS.md.
  */
+/* Which part of the main photograph to keep.
+ *
+ * `focus` is a number from 0 (the top) to 100 (the bottom). A phone browser is too short to show a whole 3:4
+ * photograph on Swipe, Stories and Reveal, so the top and the bottom are cut off; `focus` picks what stays. Choose it
+ * so that no phone size cuts through the face. It has no effect on computers. Check it again when a photograph is replaced.
+ */
 /* Optional styling photographs.
  *
  * Each way may carry `image`, a path to a photograph of that way of wearing the piece. Reveal shows it
@@ -30,6 +36,7 @@
       occasion: "Work",
       image: "assets/img/item-blazer.jpg",
       alt: "A woman walks through a sunlit office lobby in an oat linen blazer, white t-shirt and charcoal trousers, carrying a brown leather tote.",
+      focus: 34,
       price: 48,
       size: "UK 10",
       fit: "Relaxed through the body; takes a knit underneath.",
@@ -94,6 +101,7 @@
       occasion: "Weekend",
       image: "assets/img/item-slip-dress.jpg",
       alt: "A woman in a forest-green silk slip dress with a cream cardigan over her shoulders stands on a shophouse terrace under string lights.",
+      focus: 56,
       price: 42,
       size: "UK 8",
       fit: "Bias cut, skims the body. Straps adjust with a slider.",
@@ -158,6 +166,7 @@
       occasion: "Everyday",
       image: "assets/img/item-pleated-skirt.jpg",
       alt: "A woman sits at a marble kopitiam table with a cup of kopi, wearing a clay pleated midi skirt and a white linen shirt.",
+      focus: 58,
       price: 36,
       size: "UK 12",
       fit: "Sits at the waist. The pleats open up when you walk.",
@@ -221,6 +230,7 @@
       occasion: "Everyday",
       image: "assets/img/item-cardigan.jpg",
       alt: "A woman stands in a corridor beside potted plants, wearing a cream cashmere cardigan, white tank top and light blue jeans.",
+      focus: 3,
       price: 55,
       size: "UK 10",
       fit: "Slightly cropped. The buttons are small and close together.",
@@ -284,6 +294,7 @@
       occasion: "Weekend",
       image: "assets/img/item-denim-jacket.jpg",
       alt: "A woman walks along a sandy shoreline in a vintage denim jacket, white t-shirt and cream midi skirt, carrying a woven bag.",
+      focus: 22,
       price: 38,
       size: "UK 12",
       fit: "Boxy and cropped. The shoulders are straight.",
@@ -347,6 +358,7 @@
       occasion: "Work",
       image: "assets/img/item-wide-trousers.jpg",
       alt: "A woman stands in a bright office pantry holding a coffee cup, wearing ivory wide-leg trousers, a black knit top and a thin belt.",
+      focus: 20,
       price: 40,
       size: "UK 10",
       fit: "High-waisted with a full leg. Hems are finished, not cuffed.",
@@ -411,6 +423,7 @@
       occasion: "Work",
       image: "assets/img/item-trench.jpg",
       alt: "A woman walks along a wet shophouse street in a belted camel trench coat over a cream turtleneck, carrying a beige tote.",
+      focus: 18,
       price: 68,
       size: "UK 12",
       fit: "Long and straight. The belt cinches it or ties behind.",
@@ -475,6 +488,7 @@
       occasion: "Weekend",
       image: "assets/img/item-silk-blouse.jpg",
       alt: "A woman sits at a cafe window table in a dusty-rose silk wrap blouse and cream trousers, with a cup of coffee beside her.",
+      focus: 40,
       price: 34,
       size: "UK 8",
       fit: "Wrap front, so it adjusts at the waist.",

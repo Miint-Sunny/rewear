@@ -33,6 +33,7 @@
   var photo = document.getElementById("piece-photo");
   photo.src = item.image;
   photo.alt = item.alt;
+  photo.style.setProperty("--focus", window.photoFocus(item));
 
   /* ---------- Wear it three ways ---------- */
 

@@ -116,6 +116,10 @@
 
   window.formatPrice = function (amount) { return BRAND.currency + amount; };
 
+  /* Which part of a piece's main photo to keep when a phone screen is too short for all of it: `focus` in
+     data/items.js, from 0 (the top) to 100 (the bottom). site.css reads it as --focus. */
+  window.photoFocus = function (item) { return (typeof item.focus === "number" ? item.focus : 50) + "%"; };
+
   /* ---------- Name and price: the label under every photo of a piece for sale ---------- */
 
   /* Size and condition, the way the Swipe card writes them. */

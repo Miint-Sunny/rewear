@@ -13,6 +13,7 @@
   var photo = document.getElementById("story-photo");
   photo.src = item.image;
   photo.alt = item.alt;
+  photo.style.setProperty("--focus", window.photoFocus(item));
 
   /* The same detail Swipe shows under its card, with the piece's name as this page's headline. */
   window.renderPieceDetail(document.getElementById("detail"), item, { titleLevel: "h1", primaryShop: true, showSave: true });

@@ -62,7 +62,7 @@
     el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", item.name + ", details");
     el.innerHTML =
-      '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false">' +
+      '<img src="' + item.image + '" alt="' + esc(item.alt) + '" draggable="false" style="--focus: ' + window.photoFocus(item) + '">' +
       '<div class="card-info">' + window.pieceLabel(item, { nameTag: "h2", nameClass: "card-name", meta: true }) + "</div>" +
       '<span class="stamp stamp--like" aria-hidden="true">I\'d wear it</span>' +
       '<span class="stamp stamp--pass" aria-hidden="true">Not for me</span>';
